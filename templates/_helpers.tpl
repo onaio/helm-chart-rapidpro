@@ -156,6 +156,19 @@ Create smtp url from values
 {{- end }}
 
 
+{{/* Use TLS settings from the URL and retain the worker default when omitted. */}}
+{{- define "rapidpro.workerDatabaseUrl" -}}
+{{- $url := include "rapidpro.databaseUrl" . -}}
+{{- $query := (urlParse $url).query -}}
+{{- if regexMatch "(^|&)sslmode=" $query -}}
+{{- $url -}}
+{{- else if $query -}}
+{{- printf "%s&sslmode=disable" $url -}}
+{{- else -}}
+{{- printf "%s?sslmode=disable" (trimSuffix "?" $url) -}}
+{{- end -}}
+{{- end }}
+
 {{/* Redis URL
 
 */}}
