@@ -64,17 +64,21 @@ spec:
                 name: {{ include "rapidpro.fullname" . }}-app-secrets
           resources:
             {{- toYaml .Values.rapidpro.resources | nindent 12 }}
+          {{- with .Values.rapidpro.celery.livenessProbe }}
           livenessProbe:
             exec:
-              command: [
-                "/bin/bash",
-                "-c",
-                "celery --app=temba -b redis://redis-master.rapidpro.svc.cluster.local:6379/15 inspect ping -d celery@rapidpro-celery-0 | grep -q OK"
-              ]
-            initialDelaySeconds: 120
-            timeoutSeconds: 5
-            periodSeconds: 10
-            failureThreshold: 3
+              command:
+                - /bin/bash
+                - -c
+                - >-
+                  /venv/bin/celery --app=temba
+                  inspect ping --timeout={{ .pingTimeoutSeconds | int }}
+                  -d "celery@${HOSTNAME}" | grep -q OK
+            initialDelaySeconds: {{ .initialDelaySeconds }}
+            timeoutSeconds: {{ .timeoutSeconds }}
+            periodSeconds: {{ .periodSeconds }}
+            failureThreshold: {{ .failureThreshold }}
+          {{- end }}
         - name: {{ .Chart.Name }}-celery-beat
           securityContext:
             {{- toYaml .Values.securityContext | nindent 12 }}

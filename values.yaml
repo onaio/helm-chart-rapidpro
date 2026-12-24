@@ -23,6 +23,14 @@ smtp:
 
 # Values for the RapidPro Django application
 rapidpro:
+  celery:
+    livenessProbe:
+      initialDelaySeconds: 120
+      periodSeconds: 10
+      timeoutSeconds: 5
+      failureThreshold: 3
+      # Allow time for the Celery CLI to start before the probe deadline.
+      pingTimeoutSeconds: 1
   image:
     repository: docker.io/onaio/rapidpro
     pullPolicy: IfNotPresent

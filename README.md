@@ -58,6 +58,11 @@ Parameter | Description | Default
 `rapidpro.autoscaling.enabled` | Enable autoscaling | `false`
 `rapidpro.autoscaling.minReplicas` | Minimum number of replicas | `1`
 `rapidpro.autoscaling.maxReplicas` | Maximum number of replicas | `100`
+`rapidpro.celery.livenessProbe.initialDelaySeconds` | Delay before the first worker check | `120`
+`rapidpro.celery.livenessProbe.periodSeconds` | Interval between worker checks | `10`
+`rapidpro.celery.livenessProbe.timeoutSeconds` | Kubernetes timeout for the entire probe | `5`
+`rapidpro.celery.livenessProbe.failureThreshold` | Consecutive failures before restarting the worker | `3`
+`rapidpro.celery.livenessProbe.pingTimeoutSeconds` | Time to wait for the local worker to reply. Keep below the probe timeout to allow for CLI startup. | `1`
 `rapidpro.service.type` | Kubernetes service type | `"ClusterIP"`
 `rapidpro.service.port` | Kubernetes service port | `80`
 `rapidpro.service.targetPort` | Kubernetes service target port | `8000`
